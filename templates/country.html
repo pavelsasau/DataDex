@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Adaptation mobile | Для телефонов -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pays - CampusLink Explorer</title>
+
+    <!-- CSS | Стили -->
+    <link rel="stylesheet" href="/static/country.css?v=6">
+</head>
+
+<body>
+
+    <!-- En-tête | Верхняя панель -->
+    <header class="country-header">
+
+        <a href="/" class="country-logo">
+            🌐 CAMPUSLINK EXPLORER
+        </a>
+
+        <a href="/explore" class="back-link">
+            ← Retour à la carte
+        </a>
+
+    </header>
+
+    <!-- Contenu | Основное содержимое -->
+    <main class="country-container">
+
+        <!-- Introduction | Заголовок -->
+        <section class="country-intro">
+
+            <p class="country-label">
+                Exploration géographique
+            </p>
+
+            <h1>
+                Pays <span class="country-code">{{.Code}}</span>
+            </h1>
+
+            <p class="country-description">
+                Découvrez les régions et explorez leurs villes.
+            </p>
+
+        </section>
+
+        <!-- Liste des régions | Список регионов -->
+        <section>
+
+            <div class="regions-heading">
+
+                <h2>Régions disponibles</h2>
+
+                <span>Triées par population</span>
+
+            </div>
+
+            {{if .Regions}}
+
+                <!-- Grille | Сетка карточек -->
+                <div class="regions-grid">
+
+                    {{range .Regions}}
+
+                        <!-- Carte cliquable | Карточка со ссылкой -->
+                        <a
+                            class="region-card"
+                            href="/region?country={{$.Code}}&amp;id={{.ID}}"
+                        >
+
+                            <!-- Vidéo météo | Видео на фоне -->
+                            <video
+                                class="region-video"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                preload="metadata"
+                                aria-hidden="true"
+                            >
+
+                                <source
+                                    src="{{.WeatherVideo}}"
+                                    type="video/mp4"
+                                >
+
+                            </video>
+
+                            <!-- Assombrissement | Затемнение -->
+                            <div
+                                class="region-video-overlay"
+                                aria-hidden="true"
+                            ></div>
+
+                            <!-- Icône et température | Иконка и температура -->
+                            <div class="region-card-top">
+
+                                <!-- Image météo | Погодная иконка -->
+                                <img
+                                    src="{{.WeatherImage}}"
+                                    alt=""
+                                    class="region-weather-image"
+                                    loading="lazy"
+                                >
+
+                                <!-- Température | Температура -->
+                                <div class="temperature-box">
+
+                                    <span class="region-temperature">
+                                        {{.Temperature}}
+                                    </span>
+
+                                    <span class="temperature-label">
+                                        VILLE PRINCIPALE
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Nom | Название региона -->
+                            <h3>{{.Name}}</h3>
+
+                            <!-- Statistiques | Статистика -->
+                            <div class="region-stats">
+
+                                <!-- Population | Население -->
+                                <div>
+
+                                    <span class="stat-label">
+                                        Population
+                                    </span>
+
+                                    <span class="stat-value">
+                                        {{.Population}}
+                                    </span>
+
+                                </div>
+
+                                <!-- Localités | Населённые пункты -->
+                                <div>
+
+                                    <span class="stat-label">
+                                        Localités
+                                    </span>
+
+                                    <span class="stat-value">
+                                        {{.Settlements}}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    {{end}}
+
+                </div>
+
+            {{else}}
+
+                <p class="empty-message">
+                    Aucune région disponible.
+                </p>
+
+            {{end}}
+
+        </section>
+
+        <!-- Pagination | Переключение страниц -->
+        <nav class="pagination" aria-label="Pagination">
+
+            <!-- Page précédente | Предыдущая страница -->
+            {{if .HasPrevious}}
+
+                <a class="page-link" href="{{.PreviousURL}}">
+                    ← Précédent
+                </a>
+
+            {{end}}
+
+            <!-- Numéro de page | Номер страницы -->
+            <span class="page-number">
+                Page {{.Page}} / {{.TotalPages}}
+            </span>
+
+            <!-- Page suivante | Следующая страница -->
+            {{if .HasNext}}
+
+                <a class="page-link" href="{{.NextURL}}">
+                    Suivant →
+                </a>
+
+            {{end}}
+
+        </nav>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Météo - {{.Name}} | CampusLink Explorer</title>
+
+    <!-- CSS de la page | Стили страницы -->
+    <link rel="stylesheet" href="/static/city.css">
+</head>
+
+<body>
+
+    <!-- En-tête | Верхняя панель -->
+    <header class="city-header">
+
+        <a href="/" class="city-logo">
+            🌐 CAMPUSLINK EXPLORER
+        </a>
+
+        <a href="/explore" class="back-link">
+            ← Retour à la carte
+        </a>
+
+    </header>
+
+    <!-- Contenu | Основное содержимое -->
+    <main class="city-container">
+
+        <!-- Présentation | Заголовок -->
+        <section class="city-intro">
+
+            <p class="eyebrow">
+                MÉTÉO & DONNÉES
+            </p>
+
+            <h1>{{.Name}}</h1>
+
+            <p class="city-description">
+                Découvrez les conditions météorologiques
+                de cette ville.
+            </p>
+
+            <!-- Informations géographiques | Координаты -->
+            <div class="location-info">
+
+                <span>🌍 {{.Country}}</span>
+
+                <span>Latitude : {{.Latitude}}</span>
+
+                <span>Longitude : {{.Longitude}}</span>
+
+            </div>
+
+        </section>
+
+        <!-- Météo actuelle | Текущая погода -->
+        <section class="weather-section">
+
+            <div class="section-heading">
+                <h2>Météo actuelle</h2>
+                <span>Données Open-Meteo</span>
+            </div>
+
+            {{if .Weather}}
+
+                <div class="weather-grid">
+
+                    <!-- Température | Температура -->
+                    <article class="weather-card">
+
+                        <div class="weather-card-top">
+                            <span class="weather-symbol">🌡️</span>
+                            <span class="weather-type">TEMPÉRATURE</span>
+                        </div>
+
+                        <div class="weather-value">
+                            {{.Weather.Current.Temperature2m}}
+                            <span>°C</span>
+                        </div>
+
+                        <p>Température actuelle</p>
+
+                    </article>
+
+                    <!-- Humidité | Влажность -->
+                    <article class="weather-card">
+
+                        <div class="weather-card-top">
+                            <span class="weather-symbol">💧</span>
+                            <span class="weather-type">HUMIDITÉ</span>
+                        </div>
+
+                        <div class="weather-value">
+                            {{.Weather.Current.RelativeHumidity2m}}
+                            <span>%</span>
+                        </div>
+
+                        <p>Humidité relative</p>
+
+                    </article>
+
+                    <!-- Vent | Ветер -->
+                    <article class="weather-card">
+
+                        <div class="weather-card-top">
+                            <span class="weather-symbol">💨</span>
+                            <span class="weather-type">VENT</span>
+                        </div>
+
+                        <div class="weather-value">
+                            {{.Weather.Current.WindSpeed10m}}
+                            <span class="wind-unit">km/h</span>
+                        </div>
+
+                        <p>Vitesse du vent</p>
+
+                    </article>
+
+                </div>
+
+            {{else}}
+
+                <p class="unavailable">
+                    Données météorologiques indisponibles.
+                </p>
+
+            {{end}}
+
+        </section>
+
+        <!-- Graphique | График -->
+        {{if .Weather}}
+
+            <section class="chart-section">
+
+                <div class="section-heading">
+                    <h2>Évolution des températures</h2>
+                    <span>24 heures</span>
+                </div>
+
+                <div class="chart-card">
+
+                    <!-- SVG généré par Go | SVG создаётся через Go -->
+                    <div class="chart-wrapper">
+                        {{.ChartSVG}}
+                        {{.HumidityChartSVG}}
+                    </div>
+
+                </div>
+
+            </section>
+
+        {{end}}
+
+        <!-- Qualité de l'air | Качество воздуха -->
+        <section class="air-section">
+
+            <div class="section-heading">
+                <h2>Qualité de l'air</h2>
+            </div>
+
+            <div class="air-card">
+
+                <div class="air-icon">🍃</div>
+
+                <div class="air-content">
+
+                    <h3>Indice européen AQI</h3>
+
+                    {{if .AirQuality}}
+
+                        <p class="air-value">
+                            {{.AirQuality.Current.EuropeanAqi}}
+                        </p>
+
+                    {{else}}
+
+                        <p class="air-description">
+                            Données sur la qualité de l'air
+                            indisponibles.
+                        </p>
+
+                    {{end}}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Sources | Источники данных -->
+        <section class="sources-section">
+
+            <h2>À propos des données</h2>
+
+            <p>
+                Les données météorologiques proviennent
+                de l'API Open-Meteo.
+            </p>
+
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                Découvrir Open-Meteo ↗
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page | Подвал -->
+    <footer class="city-footer">
+
+        <span>CampusLink Explorer · Projet Ynov 2026</span>
+
+        <a href="/explore">
+            Nouvelle recherche ↗
+        </a>
+
+    </footer>
+
+</body>
+</html>
