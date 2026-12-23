@@ -1,5 +1,5 @@
+/* Base | Основа страницы */
 
-/* Base | Основа */
 * {
     box-sizing: border-box;
 }
@@ -9,27 +9,20 @@ body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
     color: #f8fafc;
-    background:
-        radial-gradient(
-            ellipse at 75% 0%,
-            #16345c 0%,
-            transparent 45%
-        ),
-        #0b1424;
+    background: #0b1424;
 }
 
-a {
-    color: inherit;
-}
 
 /* En-tête | Верхняя панель */
+
 .city-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+
     padding: 25px 6%;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid #334155;
 }
 
 .city-logo {
@@ -42,68 +35,76 @@ a {
 
 .back-link {
     color: #cbd5e1;
-    text-decoration: none;
     font-size: 14px;
+    text-decoration: none;
 }
 
 .back-link:hover {
     color: #60a5fa;
 }
 
+
 /* Contenu | Содержимое */
+
 .city-container {
-    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 65px 24px 100px;
 }
 
+
 /* Introduction | Заголовок */
+
 .city-intro {
     margin-bottom: 55px;
 }
 
-.eyebrow {
+.city-label {
     color: #60a5fa;
-    letter-spacing: 3px;
     font-size: 12px;
-    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .city-intro h1 {
-    font-size: clamp(42px, 7vw, 80px);
     margin: 15px 0;
-    letter-spacing: -2px;
+
+    font-size: 56px;
+    line-height: 1.1;
     overflow-wrap: anywhere;
 }
 
 .city-description {
-    max-width: 650px;
     color: #94a3b8;
     font-size: 17px;
     line-height: 1.6;
 }
 
-/* Coordonnées | Координаты */
+
+/* Coordonnées | Страна и координаты */
+
 .location-info {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+
     margin-top: 28px;
 }
 
 .location-info span {
-    display: inline-flex;
-    align-items: center;
     padding: 10px 15px;
-    border-radius: 30px;
-    border: 1px solid #334155;
-    background: rgba(23,42,67,0.65);
+
     color: #cbd5e1;
+    background: #172a43;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
     font-size: 13px;
 }
 
-/* Sections | Разделы */
+
+/* Sections | Разделы страницы */
+
 .weather-section,
 .chart-section,
 .air-section {
@@ -116,6 +117,7 @@ a {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
+
     margin-bottom: 24px;
 }
 
@@ -124,84 +126,75 @@ a {
     font-size: 24px;
 }
 
-.section-heading > span {
+.section-heading span {
     color: #94a3b8;
     font-size: 13px;
 }
 
-/* Grille météo | Сетка погоды */
+
+/* Cartes météo | Карточки погоды */
+
 .weather-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
-/* Carte météo | Карточка погоды */
 .weather-card {
     display: flex;
     flex-direction: column;
-    min-height: 205px;
-    padding: 26px;
-    border: 1px solid rgba(148,163,184,0.18);
+
+    min-width: 0;
+    min-height: 180px;
+    padding: 25px;
+
+    background: #172a43;
+    border: 1px solid #334155;
     border-radius: 18px;
-    background: rgba(23,42,67,0.65);
-    backdrop-filter: blur(12px);
-    transition: transform 0.2s, border-color 0.2s;
-}
-
-.weather-card:hover {
-    transform: translateY(-4px);
-    border-color: #3b82f6;
-}
-
-.weather-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 28px;
-}
-
-.weather-symbol {
-    font-size: 28px;
 }
 
 .weather-type {
-    font-size: 11px;
+    margin: 0 0 25px;
+
     color: #94a3b8;
+    font-size: 12px;
     letter-spacing: 1px;
-    text-align: right;
 }
 
 .weather-value {
-    font-size: clamp(30px, 4vw, 47px);
-    font-weight: 700;
-    letter-spacing: -1px;
+    color: white;
+    font-size: 42px;
+    font-weight: bold;
     overflow-wrap: anywhere;
 }
 
 .weather-value span {
-    font-size: 24px;
     color: #60a5fa;
+    font-size: 22px;
 }
 
 .weather-value .wind-unit {
     font-size: 18px;
 }
 
-.weather-card p {
+.weather-description {
     margin: 12px 0 0;
+
     color: #94a3b8;
     font-size: 13px;
 }
 
-/* Graphique | График */
+
+/* Graphiques | Графики */
+
 .chart-card {
     width: 100%;
     padding: 22px;
-    border: 1px solid rgba(148,163,184,0.18);
+
+    background: #172a43;
+    border: 1px solid #334155;
     border-radius: 18px;
-    background: rgba(23,42,67,0.65);
+
     overflow: hidden;
 }
 
@@ -211,63 +204,59 @@ a {
     margin: 0 auto;
 }
 
-/* SVG généré par Go | SVG из Go */
+/* SVG généré par Go | SVG-графики из Go */
 .chart-wrapper svg {
     display: block;
     width: 100%;
     height: auto;
     max-height: 380px;
-    margin: 0 auto;
-    border-radius: 10px;
+    margin: 0 auto 20px;
 }
+
+.chart-wrapper svg:last-child {
+    margin-bottom: 0;
+}
+
 
 /* Qualité de l'air | Качество воздуха */
+
 .air-card {
-    display: flex;
-    align-items: center;
-    gap: 24px;
     padding: 28px;
-    border: 1px solid rgba(148,163,184,0.18);
+
+    background: #172a43;
+    border: 1px solid #334155;
     border-radius: 18px;
-    background: rgba(23,42,67,0.65);
 }
 
-.air-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 70px;
-    height: 70px;
-    border-radius: 16px;
-    background: rgba(34,197,94,0.1);
-    font-size: 32px;
-}
-
-.air-content h3 {
-    margin: 0 0 10px;
+.air-card h3 {
+    margin: 0 0 12px;
     font-size: 19px;
 }
 
 .air-value {
     margin: 0;
-    color: #4ade80;
-    font-size: 32px;
+
+    color: #60a5fa;
+    font-size: 36px;
     font-weight: bold;
 }
 
 .air-description {
     margin: 0;
+
     color: #94a3b8;
     line-height: 1.6;
 }
 
-/* Informations | Источники */
+
+/* Sources | Источники данных */
+
 .sources-section {
     padding: 28px;
-    border: 1px solid rgba(148,163,184,0.18);
+
+    background: #172a43;
+    border: 1px solid #334155;
     border-radius: 18px;
-    background: rgba(23,42,67,0.4);
 }
 
 .sources-section h2 {
@@ -281,22 +270,29 @@ a {
 }
 
 .sources-section a {
-    display: inline-block;
-    margin-top: 8px;
     color: #60a5fa;
     text-decoration: none;
 }
 
+.sources-section a:hover {
+    text-decoration: underline;
+}
+
+
 /* Pied de page | Подвал */
+
 .city-footer {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
     gap: 20px;
+
     padding: 28px 6%;
-    border-top: 1px solid rgba(255,255,255,0.08);
+
     color: #94a3b8;
+    border-top: 1px solid #334155;
+
     font-size: 13px;
 }
 
@@ -305,53 +301,52 @@ a {
     text-decoration: none;
 }
 
-/* Erreur | Сообщение об ошибке */
+
+/* Message d'erreur | Сообщение об ошибке */
+
 .unavailable {
     padding: 24px;
+
+    color: #cbd5e1;
     border: 1px solid #334155;
     border-radius: 14px;
-    color: #cbd5e1;
 }
 
+
 /* Tablette | Планшет */
+
 @media (max-width: 900px) {
     .weather-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+
 /* Mobile | Телефон */
+
 @media (max-width: 600px) {
     .city-header {
-        padding: 20px;
         flex-wrap: wrap;
+        padding: 20px;
     }
 
     .city-container {
         padding: 40px 18px;
     }
 
+    .city-intro h1 {
+        font-size: 42px;
+    }
+
     .weather-grid {
         grid-template-columns: 1fr;
     }
 
-    .weather-card {
-        min-height: 180px;
+    .weather-value {
+        font-size: 38px;
     }
 
     .chart-card {
         padding: 10px;
-    }
-
-    .air-card {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-/* Accessibilité | Доступность */
-@media (prefers-reduced-motion: reduce) {
-    .weather-card {
-        transition: none;
     }
 }

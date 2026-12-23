@@ -1,4 +1,3 @@
-
 /* Base | Основа страницы */
 
 * {
@@ -10,14 +9,7 @@ body {
     min-height: 100vh;
     font-family: Arial, sans-serif;
     color: #f8fafc;
-
-    background:
-        radial-gradient(
-            ellipse at 75% 0%,
-            #16345c 0%,
-            transparent 45%
-        ),
-        #0b1424;
+    background: #0b1424;
 }
 
 
@@ -30,8 +22,7 @@ body {
     gap: 20px;
 
     padding: 25px 6%;
-
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid #334155;
 }
 
 .country-logo {
@@ -44,8 +35,8 @@ body {
 
 .back-link {
     color: #cbd5e1;
-    text-decoration: none;
     font-size: 14px;
+    text-decoration: none;
 }
 
 .back-link:hover {
@@ -53,7 +44,7 @@ body {
 }
 
 
-/* Contenu | Основное содержимое */
+/* Contenu | Содержимое страницы */
 
 .country-container {
     max-width: 1200px;
@@ -61,24 +52,20 @@ body {
     padding: 65px 24px 100px;
 }
 
-
-/* Introduction | Заголовок страницы */
-
 .country-intro {
     margin-bottom: 55px;
 }
 
 .country-label {
     color: #60a5fa;
-    letter-spacing: 3px;
     font-size: 12px;
+    letter-spacing: 3px;
     text-transform: uppercase;
 }
 
 .country-intro h1 {
     margin: 15px 0;
-    font-size: clamp(42px, 7vw, 80px);
-    letter-spacing: -2px;
+    font-size: 56px;
 }
 
 .country-code {
@@ -92,13 +79,14 @@ body {
 }
 
 
-/* Titre des régions | Заголовок регионов */
+/* Titre des régions | Заголовок списка */
 
 .regions-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+
     margin-bottom: 24px;
 }
 
@@ -113,7 +101,7 @@ body {
 }
 
 
-/* Grille des régions | Сетка регионов */
+/* Grille | Сетка карточек */
 
 .regions-grid {
     display: grid;
@@ -125,34 +113,22 @@ body {
 /* Carte de région | Карточка региона */
 
 .region-card {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
     display: flex;
     flex-direction: column;
 
-    width: 100%;
     min-width: 0;
-    min-height: 265px;
-
+    min-height: 260px;
     padding: 25px;
 
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 18px;
-
-    background: #172a43;
-
-    color: #ffffff;
+    color: white;
     text-decoration: none;
 
-    transition:
-        transform 0.2s ease,
-        border-color 0.2s ease;
+    background: #172a43;
+    border: 1px solid #334155;
+    border-radius: 18px;
 }
 
 .region-card:hover {
-    transform: translateY(-5px);
     border-color: #60a5fa;
 }
 
@@ -161,128 +137,32 @@ body {
     outline-offset: 4px;
 }
 
-
-/* Vidéo de fond | Видео на всю карточку */
-
-.region-card > .region-video {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    z-index: 0;
-    pointer-events: none;
+.region-card h3 {
+    margin: 24px 0 20px;
+    font-size: 20px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 
-/* Couche sombre | Затемнение */
-
-.region-card > .region-video-overlay {
-    position: absolute;
-    inset: 0;
-
-    background: rgba(8, 19, 35, 0.67);
-
-    z-index: 1;
-    pointer-events: none;
-}
-
-
-/* Contenu devant la vidéo | Содержимое поверх видео */
-
-.region-card > .region-card-top,
-.region-card > h3,
-.region-card > .region-stats {
-    position: relative;
-    z-index: 2;
-}
-
-
-/* Haut de la carte | Верх карточки */
-
-.region-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-
-    width: 100%;
-    margin-bottom: 18px;
-}
-
-
-/* Image météo | Погодная иконка */
-
-.region-weather-image {
-    display: block;
-
-    width: 65px;
-    height: 65px;
-
-    max-width: 65px;
-    max-height: 65px;
-
-    object-fit: contain;
-    flex-shrink: 0;
-
-    transition: transform 0.3s ease;
-}
-
-.region-card:hover .region-weather-image {
-    transform: scale(1.1);
-}
-
-
-/* Boîte température | Блок температуры */
+/* Température | Температура */
 
 .temperature-box {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-
-    min-width: 0;
-    margin-left: 8px;
+    gap: 6px;
 }
 
-
-/* Grande température | Большие цифры */
-
 .region-temperature {
-    font-size: 52px;
-    font-weight: 800;
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
     line-height: 1;
-
-    color: #ffffff;
-    letter-spacing: -2px;
-    white-space: nowrap;
-
-    text-shadow: 0 3px 15px rgba(0,0,0,0.6);
 }
 
 .temperature-label {
     color: #cbd5e1;
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    text-align: right;
-}
-
-
-/* Nom de région | Название региона */
-
-.region-card h3 {
-    margin: 0 0 20px;
-
-    font-size: 20px;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-
-    color: #ffffff;
+    font-size: 12px;
 }
 
 
@@ -290,30 +170,32 @@ body {
 
 .region-stats {
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 25px;
 
     margin-top: auto;
 }
 
 .stat-label {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
 
-    color: #cbd5e1;
-    font-size: 11px;
-
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    color: #94a3b8;
+    font-size: 12px;
 }
 
 .stat-value {
-    display: block;
-
-    color: #ffffff;
+    color: white;
     font-size: 16px;
     font-weight: bold;
+}
+
+.card-link {
+    display: block;
+    margin-top: 24px;
+
+    color: #60a5fa;
+    font-size: 14px;
 }
 
 
@@ -321,34 +203,28 @@ body {
 
 .pagination {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-
     gap: 20px;
+
     margin-top: 50px;
 }
 
 .page-link {
     padding: 12px 20px;
 
-    color: #ffffff;
-    text-decoration: none;
+    color: white;
     font-size: 14px;
+    text-decoration: none;
 
-    background: rgba(23, 42, 67, 0.8);
-
+    background: #172a43;
     border: 1px solid #334155;
     border-radius: 10px;
-
-    transition:
-        background 0.2s,
-        border-color 0.2s;
 }
 
 .page-link:hover {
     border-color: #60a5fa;
-    background: rgba(37, 99, 235, 0.2);
 }
 
 .page-link:focus-visible {
@@ -361,14 +237,9 @@ body {
     font-size: 14px;
 }
 
-
-/* Message vide | Нет регионов */
-
 .empty-message {
     padding: 30px;
-
     color: #94a3b8;
-
     border: 1px solid #334155;
     border-radius: 14px;
 }
@@ -377,68 +248,38 @@ body {
 /* Tablette | Планшет */
 
 @media (max-width: 900px) {
-
     .regions-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
 }
 
 
 /* Mobile | Телефон */
 
 @media (max-width: 600px) {
-
     .country-header {
-        padding: 20px;
         flex-wrap: wrap;
+        padding: 20px;
     }
 
     .country-container {
         padding: 40px 18px;
     }
 
-    .regions-grid {
-        grid-template-columns: 1fr;
+    .country-intro h1 {
+        font-size: 42px;
     }
 
     .regions-heading {
-        flex-direction: column;
         align-items: flex-start;
+        flex-direction: column;
     }
 
-    .region-card {
-        min-height: 245px;
-    }
-
-    .region-weather-image {
-        width: 60px;
-        height: 60px;
+    .regions-grid {
+        grid-template-columns: 1fr;
     }
 
     .region-temperature {
         font-size: 42px;
     }
-
-    .temperature-label {
-        font-size: 9px;
-    }
-
-}
-
-
-/* Accessibilité | Доступность */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .region-card,
-    .region-weather-image,
-    .page-link {
-        transition: none;
-    }
-
-    .region-video {
-        display: none;
-    }
-
 }

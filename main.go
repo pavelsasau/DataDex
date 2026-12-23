@@ -1,72 +1,98 @@
-package main
+package main // Paquet principal | Главный пакет
 
 import (
-	"html/template"
-	"log"
-	"math"
-	"net/http"
-	"strconv"
-	"strings"
+	"html/template" // HTML | Работа с HTML-шаблонами
+	"log"           // Journal | Сообщения в терминале
+	"math"          // Mathématiques | Проверка чисел
+	"net/http"      // HTTP | Сервер и запросы
+	"strconv"       // Conversion | Преобразование чисел
+	"strings"       // Texte | Работа с текстом
 )
 
+// Démarrer le serveur | Запустить сервер
 func main() {
 
-	http.HandleFunc("/", homePage)
-	http.HandleFunc("/explore", explorePage) // Page d'exploration | Страница исследования       // Home page | Главная страница
-	http.HandleFunc("/search", searchPage)   // Search cities | Поиск городов
-	http.HandleFunc("/city", cityPage)       // Selected city | Выбранный город
-	http.HandleFunc("/country", countryPage)
-	http.HandleFunc("/region", regionPage)                                                     // Country regions | Регионы страны
-	http.HandleFunc("/map.svg", mapPage)                                                       // Carte interactive | Интерактивная карта                                                 // Afficher les villes d'une région | Показать города региона
-	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static")))) // Servir les fichiers statiques | Отдавать статические файлы
+	// Définir les pages | Подключить страницы
+	http.HandleFunc("/", homePage)           // Accueil | Главная страница
+	http.HandleFunc("/explore", explorePage) // Carte | Страница карты
+	http.HandleFunc("/search", searchPage)   // Recherche | Поиск городов
+	http.HandleFunc("/city", cityPage)       // Ville | Страница города
+	http.HandleFunc("/country", countryPage) // Pays | Страница страны
+	http.HandleFunc("/region", regionPage)   // Région | Страница региона
+	http.HandleFunc("/map.svg", mapPage)     // Carte SVG | SVG-карта
 
+	// Fichiers CSS, images et autres | CSS, изображения и другие файлы
+	http.Handle(
+		"/static/",
+		http.StripPrefix(
+			"/static/",
+			http.FileServer(http.Dir("static")),
+		),
+	)
+
+	// Adresse du serveur | Адрес сервера
 	log.Println("Serveur : http://localhost:8080")
 
+	// Démarrer le serveur | Запустить сервер
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
+// Afficher une page HTML | Показать HTML-страницу
 func renderPage(w http.ResponseWriter, file string, data any) {
-	tmpl, err := template.ParseFiles("templates/" + file) // Load HTML | Загрузить HTML
+
+	// Charger le fichier HTML | Загрузить HTML-файл
+	tmpl, err := template.ParseFiles("templates/" + file)
+
 	if err != nil {
 		log.Println(err)
 		http.Error(w, "Erreur du serveur", http.StatusInternalServerError)
 		return
 	}
 
+	// Définir le type de réponse | Указать тип ответа
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
+	// Envoyer la page au navigateur | Отправить страницу в браузер
 	if err := tmpl.Execute(w, data); err != nil {
 		log.Println(err)
 	}
 }
 
+// Page d'accueil | Главная страница
 func homePage(w http.ResponseWriter, r *http.Request) {
+
+	// Vérifier l'adresse | Проверить адрес
 	if r.URL.Path != "/" {
 		http.NotFound(w, r)
 		return
 	}
 
-	renderPage(w, "index.html", nil) // Show homepage | Показать главную
+	// Afficher la page | Показать страницу
+	renderPage(w, "index.html", nil)
 }
 
+// Recherche de villes | Поиск городов
 func searchPage(w http.ResponseWriter, r *http.Request) {
 
-	cityName := strings.TrimSpace(r.URL.Query().Get("city")) // Recherche | Поисковый запрос
+	// Lire la recherche | Получить название города
+	cityName := strings.TrimSpace(r.URL.Query().Get("city"))
 
-	if len([]rune(cityName)) < 2 { // Validation | Проверка названия
+	// Vérifier le nom | Проверить название города
+	if len([]rune(cityName)) < 2 {
 		http.Error(w, "Nom de ville invalide", http.StatusBadRequest)
 		return
 	}
 
-	cities, err := SearchCity(cityName) // Chercher les villes | Найти города
+	// Chercher les villes | Найти города через API
+	cities, err := SearchCity(cityName)
 
-	if err != nil { // Erreur API | Ошибка API
+	if err != nil {
 		log.Println(err)
 		http.Error(w, "Erreur du service de recherche", http.StatusBadGateway)
 		return
 	}
 
-	// Préparer les coordonnées météo | Подготовить координаты для погоды
+	// Préparer les coordonnées | Подготовить координаты городов
 	geoCities := make([]GeoCity, 0, len(cities))
 
 	for _, city := range cities {
@@ -77,58 +103,37 @@ func searchPage(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
-	// Températures réelles | Настоящие температуры
+	// Charger les températures | Загрузить температуры
 	temperatures, weatherErr := GetRegionTemperatures(geoCities)
 
 	if weatherErr != nil {
 		log.Println("Erreur températures recherche :", weatherErr)
 	}
 
-	// Images météo | Погодные картинки
-	images := []string{
-		"Sun.png",
-		"cloudy.png",
-		"rain.png",
-		"snow.png",
-	}
-
-	// Vidéos météo | Погодные видео
-	videos := []string{
-		"Sun.mp4",
-		"clouds.mp4",
-		"Rain.mp4",
-		"snow.mp4",
-	}
-
-	// Structure locale des cartes | Структура карточек поиска
+	// Carte de recherche | Карточка результата поиска
 	type SearchCard struct {
-		City
-		WeatherImage string // Image | Картинка
-		WeatherVideo string // Vidéo | Видео
-		Temperature  string // Température | Температура
+		City               // Informations de la ville | Данные города
+		Temperature string // Température | Температура
 	}
 
-	cards := make([]SearchCard, 0, len(cities)) // Résultats | Карточки результатов
+	// Préparer les cartes | Подготовить карточки
+	cards := make([]SearchCard, 0, len(cities))
 
 	for i, city := range cities {
 
-		index := i % len(videos) // Alterner les fonds | Чередовать фоны
-
-		temperature := "—" // Valeur par défaut | Если погода недоступна
+		temperature := "—" // Valeur par défaut | Если температура недоступна
 
 		if weatherErr == nil && i < len(temperatures) && temperatures[i] != "" {
 			temperature = temperatures[i]
 		}
 
 		cards = append(cards, SearchCard{
-			City:         city,
-			WeatherImage: "/static/images/weather/" + images[index],
-			WeatherVideo: "/static/videos/weather/" + videos[index],
-			Temperature:  temperature,
+			City:        city,
+			Temperature: temperature,
 		})
 	}
 
-	// Données HTML | Данные страницы
+	// Préparer les données HTML | Подготовить данные для HTML
 	data := struct {
 		Query  string
 		Cities []SearchCard
@@ -137,56 +142,90 @@ func searchPage(w http.ResponseWriter, r *http.Request) {
 		Cities: cards,
 	}
 
-	renderPage(w, "search.html", data) // Afficher les résultats | Показать результаты
+	// Afficher les résultats | Показать результаты поиска
+	renderPage(w, "search.html", data)
 }
 
+// Page de ville | Страница города
 func cityPage(w http.ResponseWriter, r *http.Request) {
+
+	// Lire le nom et le pays | Получить название города и страну
 	name := strings.TrimSpace(r.URL.Query().Get("name"))
 	country := strings.TrimSpace(r.URL.Query().Get("country"))
 
+	// Lire les coordonnées | Получить координаты
 	lat, errLat := strconv.ParseFloat(r.URL.Query().Get("lat"), 64)
 	lon, errLon := strconv.ParseFloat(r.URL.Query().Get("lon"), 64)
 
+	// Vérifier les données | Проверить полученные данные
 	if name == "" || country == "" || errLat != nil || errLon != nil ||
 		math.IsNaN(lat) || math.IsNaN(lon) ||
 		math.IsInf(lat, 0) || math.IsInf(lon, 0) ||
 		lat < -90 || lat > 90 || lon < -180 || lon > 180 {
+
 		http.Error(w, "Paramètres invalides", http.StatusBadRequest)
 		return
 	}
 
-	// 1. Récupérer les données météo (avec les températures horaires)
+	// Charger la météo | Загрузить данные погоды
 	weather, err := GetWeatherData(lat, lon)
+
 	if err != nil {
 		log.Println("Erreur météo :", err)
-		http.Error(w, "Erreur lors de la récupération de la météo", http.StatusBadGateway)
+		http.Error(
+			w,
+			"Erreur lors de la récupération de la météo",
+			http.StatusBadGateway,
+		)
 		return
 	}
 
-	// 2. Générer le graphique SVG (on ne prend que les 24 premières heures pour que ce soit lisible)
+	// Charger la qualité de l'air | Загрузить данные о качестве воздуха
+	airQuality, err := GetAirQualityData(lat, lon)
+
+	if err != nil {
+		log.Println("Erreur qualité de l'air :", err)
+	}
+
+	// Préparer les graphiques pour 24 heures | Подготовить графики на 24 часа
 	maxHours := 24
+
+	// Vérifier les heures disponibles | Проверить количество часов
 	if len(weather.Hourly.Time) < maxHours {
 		maxHours = len(weather.Hourly.Time)
 	}
 
+	// Vérifier les températures disponibles | Проверить количество температур
+	if len(weather.Hourly.Temperature2m) < maxHours {
+		maxHours = len(weather.Hourly.Temperature2m)
+	}
+
+	// Vérifier les valeurs d'humidité | Проверить количество значений влажности
+	if len(weather.Hourly.RelativeHumidity2m) < maxHours {
+		maxHours = len(weather.Hourly.RelativeHumidity2m)
+	}
+
+	// Créer le graphique de température | Создать график температуры
 	svgString := GenerateTemperatureChart(
 		weather.Hourly.Time[:maxHours],
 		weather.Hourly.Temperature2m[:maxHours],
 	)
 
+	// Créer le graphique d'humidité | Создать график влажности
 	humiditySVGString := GenerateHumidityChart(
 		weather.Hourly.Time[:maxHours],
 		weather.Hourly.RelativeHumidity2m[:maxHours],
 	)
 
-	// 3. Définir la structure "data" passée au template city.html
+	// Préparer les données de la page | Подготовить данные страницы
 	data := struct {
 		Name             string
 		Country          string
 		Latitude         float64
 		Longitude        float64
 		Weather          *WeatherResponse
-		ChartSVG         template.HTML // Intégration du type template.HTML
+		AirQuality       *AirQualityResponse
+		ChartSVG         template.HTML
 		HumidityChartSVG template.HTML
 	}{
 		Name:             name,
@@ -194,14 +233,16 @@ func cityPage(w http.ResponseWriter, r *http.Request) {
 		Latitude:         lat,
 		Longitude:        lon,
 		Weather:          weather,
+		AirQuality:       airQuality,
 		ChartSVG:         template.HTML(svgString),
 		HumidityChartSVG: template.HTML(humiditySVGString),
 	}
 
-	renderPage(w, "city.html", data) // Afficher la page avec toutes les données
+	// Afficher la page de ville | Показать страницу города
+	renderPage(w, "city.html", data)
 }
 
-// Afficher la page d'exploration | Показать страницу исследования
+// Page d'exploration | Страница карты
 func explorePage(w http.ResponseWriter, r *http.Request) {
 
 	// Vérifier l'adresse | Проверить адрес
@@ -210,6 +251,6 @@ func explorePage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Charger la page HTML | Загрузить HTML-страницу
+	// Afficher la carte | Показать страницу карты
 	renderPage(w, "explore.html", nil)
 }

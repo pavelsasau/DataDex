@@ -1,16 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-
-    <!-- Adaptation mobile | Адаптация для телефона -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Recherche - CampusLink Explorer</title>
+    <title>Recherche - DataDex</title>
 
-    <!-- Fichier CSS séparé | Отдельный CSS-файл -->
+    <!-- CSS | Подключение стилей -->
     <link rel="stylesheet" href="/static/search.css?v=3">
 </head>
 
@@ -20,7 +17,7 @@
     <header class="search-header">
 
         <a href="/" class="search-logo">
-            🌐 CAMPUSLINK EXPLORER
+            DATADEX
         </a>
 
         <a href="/explore" class="back-link">
@@ -29,14 +26,13 @@
 
     </header>
 
-    <!-- Contenu principal | Основное содержимое -->
     <main class="search-container">
 
         <!-- Introduction | Заголовок -->
         <section class="search-intro">
 
             <p class="search-label">
-                Exploration géographique
+                EXPLORATION GÉOGRAPHIQUE
             </p>
 
             <h1>Résultats de recherche</h1>
@@ -47,7 +43,7 @@
 
         </section>
 
-        <!-- Recherche | Поиск -->
+        <!-- Recherche | Поиск города -->
         <section class="search-panel">
 
             <h2>Rechercher une ville</h2>
@@ -65,14 +61,14 @@
                 >
 
                 <button type="submit">
-                    Rechercher ↗
+                    Rechercher
                 </button>
 
             </form>
 
         </section>
 
-        <!-- Résultats | Результаты -->
+        <!-- Résultats | Результаты поиска -->
         <section class="results-section">
 
             <div class="results-heading">
@@ -95,40 +91,9 @@
                         <!-- Carte de ville | Карточка города -->
                         <article class="city-card">
 
-                            <!-- Vidéo sur toute la carte | Видео на всю карточку -->
-                            <video
-                                class="city-video"
-                                autoplay
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                                aria-hidden="true"
-                            >
-                                <source
-                                    src="{{.WeatherVideo}}"
-                                    type="video/mp4"
-                                >
-                            </video>
-
-                            <!-- Assombrissement | Затемнение -->
-                            <div
-                                class="city-video-overlay"
-                                aria-hidden="true"
-                            ></div>
-
-                            <!-- Icône et température | Иконка и температура -->
+                            <!-- Température | Температура -->
                             <div class="city-card-top">
 
-                                <!-- Image météo | Погодная иконка -->
-                                <img
-                                    src="{{.WeatherImage}}"
-                                    alt=""
-                                    class="city-weather-image"
-                                    loading="lazy"
-                                >
-
-                                <!-- Température actuelle | Текущая температура -->
                                 <div class="temperature-box">
 
                                     <span class="city-temperature">
@@ -136,19 +101,19 @@
                                     </span>
 
                                     <span class="temperature-label">
-                                        TEMPÉRATURE
+                                        TEMPÉRATURE ACTUELLE
                                     </span>
 
                                 </div>
 
                             </div>
 
-                            <!-- Nom de ville | Название города -->
+                            <!-- Nom | Название города -->
                             <h3>{{.Name}}</h3>
 
                             <!-- Pays | Страна -->
                             <p class="city-country">
-                                🌍 {{.Country}}
+                                Pays : {{.Country}}
                             </p>
 
                             <!-- Coordonnées | Координаты -->
@@ -176,23 +141,39 @@
 
                             </div>
 
-                            <!-- Bouton | Кнопка перехода -->
+                            <!-- Ouvrir la ville | Открыть город -->
                             <form
                                 class="city-form"
                                 action="/city"
                                 method="GET"
                             >
 
-                                <input type="hidden" name="name" value="{{.Name}}">
+                                <input
+                                    type="hidden"
+                                    name="name"
+                                    value="{{.Name}}"
+                                >
 
-                                <input type="hidden" name="country" value="{{.Country}}">
+                                <input
+                                    type="hidden"
+                                    name="country"
+                                    value="{{.Country}}"
+                                >
 
-                                <input type="hidden" name="lat" value="{{.Latitude}}">
+                                <input
+                                    type="hidden"
+                                    name="lat"
+                                    value="{{.Latitude}}"
+                                >
 
-                                <input type="hidden" name="lon" value="{{.Longitude}}">
+                                <input
+                                    type="hidden"
+                                    name="lon"
+                                    value="{{.Longitude}}"
+                                >
 
                                 <button class="city-button" type="submit">
-                                    Découvrir la ville ↗
+                                    Découvrir la ville →
                                 </button>
 
                             </form>
@@ -223,10 +204,10 @@
     <!-- Pied de page | Подвал -->
     <footer class="search-footer">
 
-        <span>CampusLink Explorer</span>
+        <span>DataDex · Projet Ynov</span>
 
         <a href="/explore">
-            Retour à l'exploration ↗
+            Retour à l'exploration →
         </a>
 
     </footer>

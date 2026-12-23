@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -6,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Région - CampusLink Explorer</title>
+    <title>Région - DataDex</title>
 
-    <!-- CSS | Стили страницы -->
-    <link rel="stylesheet" href="/static/region.css?v=4">
+    <!-- CSS | Подключение стилей -->
+    <link rel="stylesheet" href="/static/region.css?v=5">
 </head>
 
 <body>
@@ -18,7 +17,7 @@
     <header class="region-header">
 
         <a href="/" class="region-logo">
-            🌐 CAMPUSLINK EXPLORER
+            DATADEX
         </a>
 
         <a href="/country?code={{.Country}}" class="back-link">
@@ -51,16 +50,18 @@
 
             <form action="/region" method="GET">
 
-                <!-- Garder la région | Сохранить регион -->
+                <!-- Garder la région | Сохранить страну и регион -->
                 <input type="hidden" name="country" value="{{.Country}}">
                 <input type="hidden" name="id" value="{{.RegionID}}">
 
                 <div class="filters-grid">
 
-                    <!-- Recherche | Поиск -->
+                    <!-- Recherche | Поиск города -->
                     <div class="filter-field">
 
-                        <label for="search">Rechercher une ville</label>
+                        <label for="search">
+                            Rechercher une ville
+                        </label>
 
                         <input
                             type="text"
@@ -72,7 +73,7 @@
 
                     </div>
 
-                    <!-- Population | Население -->
+                    <!-- Population | Фильтр населения -->
                     <div class="filter-field">
 
                         <label for="min_population">
@@ -105,10 +106,12 @@
 
                     </div>
 
-                    <!-- Nombre par page | Количество на странице -->
+                    <!-- Nombre par page | Городов на странице -->
                     <div class="filter-field">
 
-                        <label for="per_page">Villes par page</label>
+                        <label for="per_page">
+                            Villes par page
+                        </label>
 
                         <select id="per_page" name="per_page">
 
@@ -130,7 +133,7 @@
 
                 </div>
 
-                <!-- Actions | Кнопки -->
+                <!-- Boutons | Кнопки -->
                 <div class="filter-actions">
 
                     <button class="filter-button" type="submit">
@@ -150,7 +153,7 @@
 
         </section>
 
-        <!-- Liste | Список городов -->
+        <!-- Liste des villes | Список городов -->
         <section>
 
             <div class="cities-heading">
@@ -167,58 +170,23 @@
                         <!-- Carte de ville | Карточка города -->
                         <article class="city-card">
 
-                            <!-- Vidéo de fond | Видео на всю карточку -->
-                            <video
-                                class="city-video"
-                                autoplay
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                                aria-hidden="true"
-                            >
-                                <source
-                                    src="{{.WeatherVideo}}"
-                                    type="video/mp4"
-                                >
-                            </video>
+                            <!-- Température | Температура -->
+                            <div class="temperature-box">
 
-                            <!-- Assombrissement | Затемнение -->
-                            <div
-                                class="city-video-overlay"
-                                aria-hidden="true"
-                            ></div>
+                                <span class="city-temperature">
+                                    {{.Temperature}}
+                                </span>
 
-                            <!-- Icône et température | Иконка и температура -->
-                            <div class="city-card-top">
-
-                                <!-- Image météo | Погодная иконка -->
-                                <img
-                                    src="{{.WeatherImage}}"
-                                    class="city-weather-image"
-                                    alt=""
-                                    loading="lazy"
-                                >
-
-                                <!-- Température actuelle | Текущая температура -->
-                                <div class="temperature-box">
-
-                                    <span class="city-temperature">
-                                        {{.Temperature}}
-                                    </span>
-
-                                    <span class="temperature-label">
-                                        TEMPÉRATURE
-                                    </span>
-
-                                </div>
+                                <span class="temperature-label">
+                                    Température actuelle
+                                </span>
 
                             </div>
 
-                            <!-- Nom | Название -->
+                            <!-- Nom | Название города -->
                             <h3>{{.Name}}</h3>
 
-                            <!-- Statistiques | Статистика -->
+                            <!-- Statistiques | Информация о городе -->
                             <div class="city-stats">
 
                                 <div>
@@ -238,12 +206,8 @@
 
                             </div>
 
-                            <!-- Ouvrir la ville | Открыть город -->
-                            <form
-                                class="city-form"
-                                action="/city"
-                                method="GET"
-                            >
+                            <!-- Ouvrir la ville | Открыть страницу города -->
+                            <form class="city-form" action="/city" method="GET">
 
                                 <input type="hidden" name="name" value="{{.Name}}">
                                 <input type="hidden" name="country" value="{{$.Country}}">
@@ -251,7 +215,7 @@
                                 <input type="hidden" name="lon" value="{{.Longitude}}">
 
                                 <button class="city-button" type="submit">
-                                    Découvrir la ville ↗
+                                    Découvrir la ville →
                                 </button>
 
                             </form>

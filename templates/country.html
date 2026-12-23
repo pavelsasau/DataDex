@@ -1,17 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-
-    <!-- Adaptation mobile | Для телефонов -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pays - CampusLink Explorer</title>
+    <title>Pays - DataDex</title>
 
-    <!-- CSS | Стили -->
-    <link rel="stylesheet" href="/static/country.css?v=6">
+    <!-- CSS | Подключение стилей -->
+    <link rel="stylesheet" href="/static/country.css?v=7">
 </head>
 
 <body>
@@ -20,7 +17,7 @@
     <header class="country-header">
 
         <a href="/" class="country-logo">
-            🌐 CAMPUSLINK EXPLORER
+            DATADEX
         </a>
 
         <a href="/explore" class="back-link">
@@ -29,10 +26,9 @@
 
     </header>
 
-    <!-- Contenu | Основное содержимое -->
     <main class="country-container">
 
-        <!-- Introduction | Заголовок -->
+        <!-- Introduction | Заголовок страницы -->
         <section class="country-intro">
 
             <p class="country-label">
@@ -53,85 +49,39 @@
         <section>
 
             <div class="regions-heading">
-
                 <h2>Régions disponibles</h2>
-
                 <span>Triées par population</span>
-
             </div>
 
             {{if .Regions}}
 
-                <!-- Grille | Сетка карточек -->
                 <div class="regions-grid">
 
                     {{range .Regions}}
 
-                        <!-- Carte cliquable | Карточка со ссылкой -->
+                        <!-- Carte de région | Карточка региона -->
                         <a
                             class="region-card"
                             href="/region?country={{$.Code}}&amp;id={{.ID}}"
                         >
 
-                            <!-- Vidéo météo | Видео на фоне -->
-                            <video
-                                class="region-video"
-                                autoplay
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                                aria-hidden="true"
-                            >
+                            <div class="temperature-box">
 
-                                <source
-                                    src="{{.WeatherVideo}}"
-                                    type="video/mp4"
-                                >
+                                <span class="region-temperature">
+                                    {{.Temperature}}
+                                </span>
 
-                            </video>
-
-                            <!-- Assombrissement | Затемнение -->
-                            <div
-                                class="region-video-overlay"
-                                aria-hidden="true"
-                            ></div>
-
-                            <!-- Icône et température | Иконка и температура -->
-                            <div class="region-card-top">
-
-                                <!-- Image météo | Погодная иконка -->
-                                <img
-                                    src="{{.WeatherImage}}"
-                                    alt=""
-                                    class="region-weather-image"
-                                    loading="lazy"
-                                >
-
-                                <!-- Température | Температура -->
-                                <div class="temperature-box">
-
-                                    <span class="region-temperature">
-                                        {{.Temperature}}
-                                    </span>
-
-                                    <span class="temperature-label">
-                                        VILLE PRINCIPALE
-                                    </span>
-
-                                </div>
+                                <span class="temperature-label">
+                                    Température de la ville principale
+                                </span>
 
                             </div>
 
-                            <!-- Nom | Название региона -->
                             <h3>{{.Name}}</h3>
 
-                            <!-- Statistiques | Статистика -->
                             <div class="region-stats">
 
-                                <!-- Population | Население -->
                                 <div>
-
                                     <span class="stat-label">
                                         Population
                                     </span>
@@ -139,12 +89,9 @@
                                     <span class="stat-value">
                                         {{.Population}}
                                     </span>
-
                                 </div>
 
-                                <!-- Localités | Населённые пункты -->
                                 <div>
-
                                     <span class="stat-label">
                                         Localités
                                     </span>
@@ -152,10 +99,13 @@
                                     <span class="stat-value">
                                         {{.Settlements}}
                                     </span>
-
                                 </div>
 
                             </div>
+
+                            <span class="card-link">
+                                Découvrir les villes →
+                            </span>
 
                         </a>
 
@@ -176,27 +126,20 @@
         <!-- Pagination | Переключение страниц -->
         <nav class="pagination" aria-label="Pagination">
 
-            <!-- Page précédente | Предыдущая страница -->
             {{if .HasPrevious}}
-
                 <a class="page-link" href="{{.PreviousURL}}">
                     ← Précédent
                 </a>
-
             {{end}}
 
-            <!-- Numéro de page | Номер страницы -->
             <span class="page-number">
                 Page {{.Page}} / {{.TotalPages}}
             </span>
 
-            <!-- Page suivante | Следующая страница -->
             {{if .HasNext}}
-
                 <a class="page-link" href="{{.NextURL}}">
                     Suivant →
                 </a>
-
             {{end}}
 
         </nav>
