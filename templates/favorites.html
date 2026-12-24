@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}} - DataDex</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌍 DataDex</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/explore">Carte</a>
+            <a href="/search?city=a">Catalogue / Recherche</a>
+            <a href="/favoris">Favoris</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>⭐ Villes favorites</h2>
+            <p>Liste partagée enregistrée côté serveur.</p>
+
+            {{if .Favorites}}
+                <ul>
+                    {{range .Favorites}}
+                        <li>
+                            <div>
+                                <strong>{{.Name}}</strong> ({{.Country}}) —
+                                <span>Lat: {{.Latitude}}, Lon: {{.Longitude}}</span>
+                            </div>
+
+                            <div>
+                                <!-- Lien vers la fiche détaillée de la ville -->
+                                <a href="/city?name={{.Name}}&country={{.Country}}&lat={{.Latitude}}&lon={{.Longitude}}">
+                                    Voir la météo
+                                </a>
+
+                                <!-- Formulaire de suppression persistant côté serveur (sans JS) -->
+                                <form action="/favoris/supprimer" method="POST" style="display:inline;">
+                                    <input type="hidden" name="id" value="{{.ID}}">
+                                    <button type="submit">Retirer</button>
+                                </form>
+                            </div>
+                        </li>
+                    {{end}}
+                </ul>
+            {{else}}
+                <p>Aucune ville dans les favoris pour le moment.</p>
+            {{end}}
+        </section>
+    </main>
+
+    <footer>
+        <p>DataDex — Données météorologiques et qualité de l'air fournies par <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a>.</p>
+    </footer>
+
+</body>
+</html>
