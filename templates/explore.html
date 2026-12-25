@@ -12,7 +12,7 @@
     <title>CampusLink Explorer — Carte du monde</title>
 
     <!-- Styles de la carte | Стили карты -->
-    <link rel="stylesheet" href="/static/map.css">
+    <link rel="stylesheet" href="/static/map.css?v=3">
 
     <!-- JavaScript pour le zoom et le déplacement | Управление картой -->
     <script src="/static/map.js" defer></script>
@@ -28,26 +28,26 @@
             <p id="map-loading">Chargement de la carte...</p>
         </div>
 
-        <!-- En-tête flottant | Плавающая шапка -->
+       <!-- En-tête flottant | Плавающая шапка -->
         <header class="map-header">
 
             <!-- Nom du projet | Название проекта -->
             <a href="/" class="project-logo">
-
                 <span class="logo-icon">🌍</span>
-
                 <span class="logo-text">
                     <strong>CAMPUSLINK</strong>
                     <small>EXPLORER</small>
                 </span>
+            </a>
 
+            <!-- Accès rapide aux favoris | Быстрый переход к избранному -->
+            <a href="/favoris" class="favorites-link">
+                ⭐ Favoris
             </a>
 
             <!-- Recherche de villes | Поиск городов -->
             <form action="/search" method="GET" class="search-form">
-
                 <span class="search-icon">⌕</span>
-
                 <input
                     type="search"
                     name="city"
@@ -56,11 +56,9 @@
                     minlength="2"
                     required
                 >
-
                 <button type="submit" aria-label="Rechercher">
                     →
                 </button>
-
             </form>
 
         </header>
@@ -92,7 +90,7 @@
         <p class="map-help">
             Molette : zoom · Glisser : déplacer · Clic : choisir un pays
         </p>
-ё
+
     </main>
     
 </body>

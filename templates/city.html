@@ -35,6 +35,19 @@
                 MÉTÉO ET DONNÉES
             </p>
 
+            <div class="city-title-row">
+                <h1>{{.Name}}</h1>
+
+                <!-- Formulaire d'ajout aux favoris partagés (sans JS) -->
+                <form action="/favoris/ajouter" method="POST" class="favorite-form">
+                    <input type="hidden" name="name" value="{{.Name}}">
+                    <input type="hidden" name="country" value="{{.Country}}">
+                    <input type="hidden" name="lat" value="{{.Latitude}}">
+                    <input type="hidden" name="lon" value="{{.Longitude}}">
+                    <button type="submit">⭐ Ajouter aux favoris</button>
+                </form>
+            </div>
+            
             <h1>{{.Name}}</h1>
 
             <p class="city-description">
